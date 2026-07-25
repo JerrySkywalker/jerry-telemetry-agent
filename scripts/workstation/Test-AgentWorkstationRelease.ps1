@@ -100,6 +100,7 @@ try {
   Assert-True ((Get-Sha256 $templatePath) -eq [string]$trust.service_template.sha256) "fixture_template_source_changed"
   $colocatedText = Get-Content -Raw -LiteralPath (Join-Path $repoRoot "scripts\workstation\Test-ColocatedGatewayAgentIntegration.ps1")
   Assert-True ($colocatedText.Contains('throw "colocated_rehearsal_failed"') -and -not $colocatedText.Contains('throw $failure.Exception')) "fixture_colocated_failure_code_not_stable"
+  Assert-True ($colocatedText.Contains('[int]$Attempts = 360')) "fixture_colocated_startup_budget_too_short"
   $serviceSidEvidence = (& sc.exe showsid JerryTelemetryAgent 2>&1) -join " "
   Assert-True ($LASTEXITCODE -eq 0 -and $serviceSidEvidence -match "S-1-5-80-4005328107-3526505025-104273280-264616143-719074961") "fixture_service_sid_derivation_not_independently_anchored"
   Set-Content -LiteralPath $secretFile -Value "fixture-signing-material" -NoNewline
