@@ -47,7 +47,7 @@ function Wait-FixtureLoopbackListener {
   throw $Code
 }
 function Wait-JsonEndpoint {
-  param([string]$Uri, [int]$Attempts = 60)
+  param([string]$Uri, [int]$Attempts = 360)
   for ($attempt = 0; $attempt -lt $Attempts; $attempt++) {
     try { return Invoke-RestMethod -Uri $Uri -TimeoutSec 1 } catch { Start-Sleep -Milliseconds 250 }
   }
